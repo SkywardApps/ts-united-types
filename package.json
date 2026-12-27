@@ -33,7 +33,7 @@
     "lint": "eslint \"{src,test-types}/**/*.ts\"",
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "tsc --declaration --sourceMap --inlineSources",
-    "docs": "typedoc --plugin typedoc-plugin-markdown --out docs/generated src/index.ts",
+    "docs": "typedoc --plugin typedoc-plugin-markdown --plugin ./docs/converter.js --out docs/generated src/index.ts",
     "prepublishOnly": "npm run lint && npm run test:types && npm test",
     "prepack": "npm run clean && npm run build"
   },
@@ -43,6 +43,7 @@
     "@typescript-eslint/eslint-plugin": "^5.38.1",
     "@typescript-eslint/parser": "^5.38.1",
     "eslint": "^8.24.0",
+    "handlebars": "^4.7.7",
     "jest": "^29.0.3",
     "ts-jest": "^29.0.2",
     "typedoc": "^0.23.15",
