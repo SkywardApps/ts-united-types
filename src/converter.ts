@@ -31,12 +31,11 @@ export function converter<InT extends autoConverter.VolumeFlowRate, OutT extends
 
 /**
  * Create a converter between one unit and another.
- * 
- * There are two ways to use this via overloads:
- * 	1. Any arbitrary units: provide the values and unit types. `converter(1, 'meter', 100, 'centimeters')`
- *  2. Use `convert-units` to automatically generate the conversion. `converter('m','cm')`;  This will
- * only work for known units (see [`convert-units`](https://github.com/convert-units/convert-units) for a list).  
- * It will enforce that both units are of the same category -- eg both are AREA or both are DISTANCE, etc.
+ *
+ * - For custom units, supply two equivalent quantities, for example
+ *   `converter(1, 'meter', 100, 'centimeters')`.
+ * - For units known to [convert-units](https://github.com/convert-units/convert-units),
+ *   use `converter('m', 'cm')`. Both units must belong to the same family.
  */
 export function converter<InT extends string, OutT extends string>(a: number | InT, b: InT | OutT, c?: number, d?: OutT) : UnitConversion<InT, OutT>
 {
